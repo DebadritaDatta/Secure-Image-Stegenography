@@ -1,47 +1,64 @@
 # 👻 GhostByte
 
-GhostByte is a secure image steganography web application built with Flask. It combines AES-256 encryption, RSA key encryption, and LSB image steganography to securely hide confidential messages inside images.
+**GhostByte** is a secure image steganography web application built with **Flask** that combines **AES-256 encryption**, **RSA-2048 key encryption**, and **LSB (Least Significant Bit) image steganography** to securely hide confidential messages inside digital images.
+
+The application also provides user authentication, password-protected encryption keys, and a modern web interface for secure message embedding and extraction.
 
 ---
 
-## Features
+# ✨ Features
 
-- 🔐 AES-256 encryption for secret messages
-- 🔑 RSA encryption for secure AES key exchange
-- 🖼️ LSB image steganography
+- 🔐 AES-256 encryption for protecting secret messages
+- 🔑 RSA-2048 encryption for secure AES key exchange
+- 🖼️ LSB image steganography for hiding encrypted data inside images
 - 👤 User authentication using Flask and SQLite
-- 🔒 Password-protected encryption keys
+- 🔒 Password-protected encryption key files
 - 📤 Encode messages into PNG, JPG, and BMP images
 - 📥 Decode hidden messages from stego images
 - 🧹 Automatic cleanup of uploaded files
+- 🎨 Modern Flask-based web interface
 
 ---
 
-## Technologies Used
+# 🛠️ Technologies Used
 
 - Python
 - Flask
 - SQLite
-- HTML
-- CSS
+- HTML5
+- CSS3
 - Pillow
 - PyCryptodome
+- APScheduler
 
 ---
 
-## Project Structure
+# 📂 Project Structure
 
 ```
-ImageStagoHybrid/
+Secure-Image-Steganography/
 │
 ├── app.py
 ├── crypto_utils.py
 ├── rsa_utils.py
 ├── stego_utils.py
 ├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── static/
+│   └── style.css
 │
 ├── templates/
-├── static/
+│   ├── base.html
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── encode.html
+│   ├── encode_result.html
+│   ├── decode.html
+│   └── decrypted.html
+│
 ├── uploads/
 ├── logs/
 └── rsa_keys/
@@ -49,51 +66,119 @@ ImageStagoHybrid/
 
 ---
 
-## Installation
+# 🚀 Installation
+
+Clone the repository:
 
 ```bash
-git clone <repository-url>
-cd ImageStagoHybrid
+git clone https://github.com/DebadritaDatta/Secure-Image-Steganography.git
+```
 
+Navigate to the project folder:
+
+```bash
+cd Secure-Image-Steganography
+```
+
+Create a virtual environment:
+
+```bash
 python -m venv venv
+```
 
-# Windows
+Activate the virtual environment:
+
+### Windows
+
+```bash
 venv\Scripts\activate
+```
 
+### Linux / macOS
+
+```bash
+source venv/bin/activate
+```
+
+Install the dependencies:
+
+```bash
 pip install -r requirements.txt
-pip install APScheduler
+```
 
+Install APScheduler:
+
+```bash
+pip install APScheduler
+```
+
+Run the application:
+
+```bash
 python app.py
+```
+
+Open your browser and visit:
+
+```
+http://127.0.0.1:5000
 ```
 
 ---
 
-## Usage
+# 📖 How to Use
 
-1. Register an account.
-2. Login.
-3. Upload an image.
-4. Enter a secret message.
-5. Enter a password.
-6. Download the generated stego image and encrypted key.
-7. Decode the image using the encrypted key and password.
-
----
-
-## Security
-
-- AES-GCM encryption
-- RSA-2048 key protection
-- Password-based key encryption
-- Secure password hashing
-- Session management
+1. Register a new account.
+2. Log in to the application.
+3. Upload a cover image.
+4. Enter the secret message.
+5. Provide a password to protect the encryption key.
+6. Download the generated stego image and encrypted key file.
+7. To retrieve the message, upload the stego image and encrypted key, then enter the password.
 
 ---
 
-## Future Improvements
+# 🔐 Security Features
+
+- AES-256 encryption for message confidentiality
+- RSA-2048 encryption for secure key protection
+- Password-protected encryption key files
+- Secure password hashing for user authentication
+- LSB steganography for concealed communication
+- Session-based authentication
+
+---
+
+# 📸 Screenshots
+
+You can add screenshots of:
+
+- 🏠 Home Page
+- 🔑 Login Page
+- 📝 Encode Page
+- 📥 Decode Page
+- ✅ Result Page
+
+---
+
+# 🔮 Future Improvements
 
 - Drag-and-drop image upload
-- Image preview
-- Dark/Light theme
+- Image preview before encoding
+- Dark and Light theme support
 - Stronger password policy
 - Multi-image support
+- Support for larger encrypted payloads
+- Image integrity verification
+- Email-based user verification
+
+---
+
+# 👩‍💻 Author
+
+**Debadrita Datta**
+
+B.Tech Computer Science & Engineering  
+ICFAI University, Tripura
+
+GitHub: https://github.com/DebadritaDatta
