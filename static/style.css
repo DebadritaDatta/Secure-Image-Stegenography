@@ -1,0 +1,231 @@
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #0c0c18, #050510 60%, #000);
+    font-family: "Space Grotesk", sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ===== NEW TITLES (CYBER FONT) ===== */
+h1, .ghost-title, .page-title {
+    font-family: "Chakra Petch", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+}
+
+/* ===== Floating Particles ===== */
+.particles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: rgba(120, 60, 255, 0.6);
+    border-radius: 50%;
+    filter: blur(2px);
+    left: calc(var(--i) * 3%);
+    animation: floatUp 7s linear infinite;
+    animation-delay: calc(var(--i) * 0.2s);
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+    40% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: center;       /* CENTER NAV CONTENT */
+    align-items: center;
+    position: fixed;
+    top: 0;
+    padding: 0 20px;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    z-index: 100;
+}
+
+/* Inner container to prevent overflow */
+.nav-container {
+    width: 100%;
+    max-width: 1200px;             /* LIMIT WIDTH */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Left side */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #6a22ff, #24a3ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-family: "Chakra Petch";
+}
+
+.logo-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+/* ===== FIXED: NAV RIGHT — RESPONSIVE, NO MARGIN BUG ===== */
+/* Right side */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: nowrap;
+}
+
+.nav-right a {
+    text-decoration: none;
+    color: #d7d7ff;
+    font-size: 0.95rem;
+    transition: 0.25s;
+    padding: 6px 10px;                         /* FIX: even spacing */
+}
+
+.nav-right a:hover {
+    color: #a17dff;
+}
+
+/* Navbar Button */
+.btn-nav {
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #7a25ff, #2575ff);
+    color: white !important;
+    font-family: "Chakra Petch";
+}
+
+/* ===== HERO TITLE ===== */
+.ghost-title {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);    /* FIXED — fits all screens */
+    text-align: center;
+    margin-top: 160px;
+    font-weight: 700;
+    text-shadow: 0 0 14px #9c6fff, 0 0 28px #b87aff;
+    animation: glow 3s infinite ease-in-out;
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 14px #9c6fff; }
+    50% { text-shadow: 0 0 32px #d2a2ff; }
+    100% { text-shadow: 0 0 14px #9c6fff; }
+}
+
+/* ===== MAIN CARD (REDUCED SIZE FOR LAPTOPS) ===== */
+.card-main {
+    width: clamp(60%, 70%, 900px);             /* FIXED — perfect center size */
+    margin: 35px auto;
+    padding: 30px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(14px);
+    border: 1.2px solid rgba(255,255,255,0.08);
+    box-shadow: 0 0 22px rgba(170,90,255,0.25);
+}
+
+/* ===== Buttons ===== */
+.btn-primary,
+.btn-secondary {
+    font-family: "Chakra Petch";
+    font-size: 1.05rem;
+}
+
+.btn-primary {
+    padding: 10px 26px;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #7a25ff, #2575ff);
+    color: white;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.btn-primary:hover { transform: scale(1.05); }
+
+.btn-secondary {
+    padding: 10px 26px;
+    border-radius: 12px;
+    border: 2px solid #7a25ff;
+    text-decoration: none;
+    color: #e0d8ff;
+}
+
+.btn-secondary:hover {
+    background: rgba(120,80,255,0.15);
+}
+
+/* ===== INFO GRID ===== */
+.info-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+/* ===== Info Box ===== */
+.info-item {
+    padding: 20px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+.info-item:hover {
+    box-shadow: 0 0 18px rgba(160, 80, 255, 0.45);
+}
+
+/* ===== FORM INPUT ===== */
+.input-field {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #fff;
+    outline: none;
+    margin-bottom: 16px;
+    transition: 0.2s;
+}
+
+.input-field:focus {
+    border-color: #a673ff;
+    box-shadow: 0 0 10px rgba(150, 80, 255, 0.5);
+}
+
+/* Flash message */
+.flash {
+    text-align: center;
+    padding: 10px;
+    background: rgba(255,0,0,0.18);
+    border-radius: 10px;
+    margin-bottom: 16px;
+}

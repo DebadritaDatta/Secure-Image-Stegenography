@@ -1,0 +1,29 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Uploads
+uploads/
+
+# Logs
+logs/
+
+# Database
+users.db
+
+# Environment
+.env
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# RSA Private Key
+rsa_keys/private.pem
+rsa_keys/public.pem

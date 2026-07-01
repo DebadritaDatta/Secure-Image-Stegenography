@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Encode Message – GhostByte{% endblock %}
+
+{% block content %}
+
+<h1 class="ghost-title">ENCODE</h1>
+
+<div class="card-main" style="max-width: 650px;">
+
+    {% if message %}
+        <div class="flash">{{ message }}</div>
+    {% endif %}
+
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label class="form-label">Cover Image (PNG/JPG/BMP)</label>
+        <input type="file" name="image" accept=".png,.jpg,.jpeg,.bmp" class="input-field" required>
+
+        <label class="form-label">Secret Message</label>
+        <textarea name="message" class="input-field" style="height:140px;" required></textarea>
+
+        <label class="form-label">Key Protection Password</label>
+        <input type="password" name="key_password" class="input-field" required>
+
+        <button class="btn-primary" style="width:100%; margin-top:20px;">
+            Encrypt & Embed
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

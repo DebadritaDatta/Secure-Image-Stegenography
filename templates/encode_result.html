@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Encoded Successfully – GhostByte{% endblock %}
+
+{% block content %}
+
+<h1 class="ghost-title">SUCCESS</h1>
+
+<div class="card-main" style="max-width: 550px; text-align:center;">
+
+    <p>Your encrypted stego image and protected key are ready.</p>
+
+    <a href="{{ url_for('download_stego', filename=stego_filename) }}" class="btn-primary" style="margin-top:20px; display:block;">
+        Download Stego Image
+    </a>
+
+    <a href="{{ url_for('download_key', filename=key_filename) }}" class="btn-secondary" style="margin-top:15px; display:block;">
+        Download Key File
+    </a>
+
+    <a href="{{ url_for('encode') }}" class="text-link" style="display:block; margin-top:12px;">
+        Encode another →
+    </a>
+
+</div>
+
+{% endblock %}

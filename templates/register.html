@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Register – GhostByte{% endblock %}
+
+{% block content %}
+
+<h1 class="ghost-title">REGISTER</h1>
+
+<div class="card-main" style="max-width: 500px;">
+
+    <form method="POST">
+
+        <label class="form-label">Choose Username</label>
+        <input type="text" name="username" class="input-field" required>
+
+        <label class="form-label">Choose Password</label>
+        <input type="password" name="password" class="input-field" required>
+
+        <button class="btn-primary" style="width:100%; margin-top:20px;">
+            Create Account
+        </button>
+
+        <p style="text-align:center; margin-top:12px; opacity:0.7;">
+            Already registered?
+            <a href="{{ url_for('login') }}" class="text-link">Login</a>
+        </p>
+
+    </form>
+
+</div>
+
+{% endblock %}

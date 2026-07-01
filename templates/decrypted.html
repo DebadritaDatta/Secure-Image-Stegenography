@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Decrypted Message – GhostByte{% endblock %}
+
+{% block content %}
+
+<h1 class="ghost-title">MESSAGE</h1>
+
+<div class="card-main" style="max-width: 600px;">
+
+    <h3 style="text-align:center; margin-bottom:20px;">Decrypted Text</h3>
+
+    <textarea class="input-field" style="height:180px;" readonly>{{ decrypted }}</textarea>
+
+    <a href="{{ url_for('decode') }}" class="btn-secondary" style="margin-top:20px; display:block; text-align:center;">
+        Decode Another
+    </a>
+
+</div>
+
+{% endblock %}

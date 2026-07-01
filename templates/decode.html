@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Decode Message – GhostByte{% endblock %}
+
+{% block content %}
+
+<h1 class="ghost-title">DECODE</h1>
+
+<div class="card-main" style="max-width: 650px;">
+
+    {% if get_flashed_messages() %}
+        <p class="flash">{{ get_flashed_messages()[0] }}</p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label class="form-label">Stego Image (PNG)</label>
+        <input type="file" name="image" accept=".png" class="input-field" required>
+
+        <label class="form-label">Encrypted Key File</label>
+        <input type="file" name="keyfile" accept=".bin" class="input-field" required>
+
+        <label class="form-label">Key Protection Password</label>
+        <input type="password" name="key_password" class="input-field" required>
+
+        <button class="btn-primary" style="width:100%; margin-top:20px;">
+            Extract & Decrypt
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

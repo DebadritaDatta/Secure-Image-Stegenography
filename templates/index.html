@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}GhostByte – Home{% endblock %}
+
+{% block content %}
+
+<h1 class="ghost-title">GHOSTBYTE</h1>
+
+<div class="card-main">
+
+    {% if session.get('user') %}
+        <div style="text-align:center; margin-bottom:30px;">
+            <a href="{{ url_for('encode') }}" class="btn-primary">Encode Message</a>
+            <a href="{{ url_for('decode') }}" class="btn-secondary">Decode Message</a>
+        </div>
+    {% else %}
+        <p style="text-align:center; opacity:0.8;">
+            Please login or register to access GhostByte secure encoding & decoding.
+        </p>
+        <div style="text-align:center; margin-bottom:30px;">
+            <a href="{{ url_for('login') }}" class="btn-primary">Login</a>
+            <a href="{{ url_for('register') }}" class="btn-secondary">Register</a>
+        </div>
+    {% endif %}
+
+    <div class="info-grid">
+        <div class="info-item">
+            <h3>AES Encryption</h3>
+            <p>Your message is encrypted with a fresh 256-bit AES key.</p>
+        </div>
+
+        <div class="info-item">
+            <h3>RSA Key Wrapping</h3>
+            <p>The AES key is encrypted using RSA and then password-protected.</p>
+        </div>
+
+        <div class="info-item">
+            <h3>Image Steganography</h3>
+            <p>Encrypted bytes are embedded into image pixels using LSB.</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
